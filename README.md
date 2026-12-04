@@ -1,83 +1,42 @@
-# Unconstrained Multivariate Optimization
+# Unconstrained Optimization on the Rosenbrock Function
 
-**Project 12 — Numerical Methods and Algorithms**
+Comparison of **Steepest Descent**, **Damped Newton**, and **BFGS** (all with Armijo backtracking line search) on the 2D Rosenbrock function
 
-Implementation and comparison of three numerical optimization methods using the two-dimensional Rosenbrock function.
+f(x, y) = (1 − x)² + 100 (y − x²)²
 
-## Problem
+Course project for *Numerical Methods and Algorithms*, Alexandria University.
 
-Minimize the non-convex Rosenbrock function:
+## Structure
 
-\[
-f(x,y) = (1-x)^2 + 100(y-x^2)^2
-\]
+| Path | Contents |
+|------|----------|
+| `src/` | MATLAB/Octave source code |
+| `figures/` | Figures used in the report |
+| `Numerical_Project.pdf` | Project report |
 
-The global minimum is located at \((1,1)\), where \(f(x,y)=0\).
+## Run
 
-## Implemented Methods
-
-- **Steepest Descent:** Uses the negative gradient as the search direction.
-- **Damped Newton:** Uses the Hessian matrix to compute the search direction.
-- **BFGS:** Quasi-Newton method that approximates the inverse Hessian.
-
-All three methods use Armijo backtracking line search.
-
-## Project Structure
-
-| File | Description |
-|---|---|
-| `rosenbrock.m` | Objective function |
-| `grad.m` | Gradient calculation |
-| `hessian.m` | Hessian calculation |
-| `backtracking.m` | Armijo backtracking line search |
-| `steepest_descent.m` | Steepest Descent implementation |
-| `damped_newton.m` | Damped Newton implementation |
-| `bfgs.m` | BFGS implementation |
-| `run_experiment.m` | Runs and compares the optimization methods |
-| `plot_results.m` | Generates convergence and trajectory plots |
-| `rosenbrock3d.m` | Generates the 3D surface plot |
-| `main.m` | Main script for running the experiments |
-
-## Requirements
-
-- MATLAB or GNU Octave
-- No external toolboxes required
-
-## Running the Project
-
-Clone the repository:
-
-```bash
-git clone https://github.com/MohamedFarouk94/numerical_project.git
-cd numerical_project
-```
-
-Run the main script in MATLAB or GNU Octave:
+Requires GNU Octave (tested with 5.2.0) or MATLAB.
 
 ```matlab
+cd src
 main
 ```
 
-The script runs the experiments, displays the numerical results, and generates the corresponding plots.
+`main.m` runs the three methods from the starting points `(-1, 1)`, `(-1.01, 1.01)`, and `(-1.2, 1)`, prints the comparison tables, and saves the figures as PNG files in the current folder.
 
-## Experimental Results
+## Main files
 
-The methods are evaluated using three initial points:
-
-- Required initial point: \((-1,1)\)
-- Perturbed initial point: \((-1.01,1.01)\)
-- Standard Rosenbrock test point: \((-1.2,1)\)
-
-The experiments compare convergence behaviour, iteration counts, function and derivative evaluations, execution time, and optimization trajectories.
-
-## Report
-
-The complete project report is available in `Numerical_Project.pdf`.
+- `main.m` – parameters, experiments, and figures
+- `steepest_descent.m`, `damped_newton.m`, `bfgs.m` – the three methods
+- `backtracking.m` – Armijo line search
+- `rosenbrock.m`, `grad.m`, `hessian.m` – objective, gradient, Hessian
+- `run_experiment.m`, `plot_results.m`, `rosenbrock3d.m` – metrics, timing, and plots
 
 ## Author
 
 **Mohamed Ahmed Farouk Abdelsalam**
 
-Alexandria University  
-Faculty of Science — Department of Mathematics and Computer Science  
+Alexandria University
+Faculty of Science — Department of Mathematics and Computer Science
 Numerical Methods and Algorithms — Fall 2026/2027
